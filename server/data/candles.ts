@@ -1,4 +1,4 @@
-import type { CandlePoint, RecentTrade, ShareRecord } from '../../shared/types';
+import type { CandlePoint, RecentTrade, ShareRecord } from '../../shared/types.js';
 
 function hashSymbol(str: string): number {
   let h = 2166136261;

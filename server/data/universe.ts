@@ -1,4 +1,4 @@
-import type { ExchangeId } from '../../shared/types';
+import type { ExchangeId } from '../../shared/types.js';
 
 export interface SeedShareSpec {
   symbol: string;

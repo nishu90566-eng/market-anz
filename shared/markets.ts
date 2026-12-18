@@ -1,4 +1,4 @@
-import type { CurrencyCode, ExchangeConfig, ExchangeId, MarketSessionState } from './types';
+import type { CurrencyCode, ExchangeConfig, ExchangeId, MarketSessionState } from './types.js';
 
 export const EXCHANGE_ORDER: ExchangeId[] = ['US', 'NSE', 'LSE', 'TSE', 'XETRA', 'HKEX'];
 

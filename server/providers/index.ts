@@ -1,8 +1,8 @@
-import { AlpacaProvider } from './alpacaProvider';
-import { DemoMarketProvider } from './demoProvider';
-import { FinnhubProvider } from './finnhubProvider';
-import { TwelveDataProvider } from './twelveDataProvider';
-import type { MarketDataProvider } from './types';
+import { AlpacaProvider } from './alpacaProvider.js';
+import { DemoMarketProvider } from './demoProvider.js';
+import { FinnhubProvider } from './finnhubProvider.js';
+import { TwelveDataProvider } from './twelveDataProvider.js';
+import type { MarketDataProvider } from './types.js';
 
 export function createMarketDataProvider(): MarketDataProvider {
   const requested = (process.env.MARKET_DATA_PROVIDER || '').toLowerCase().trim();

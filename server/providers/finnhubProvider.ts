@@ -1,5 +1,5 @@
 import WebSocket from 'ws';
-import { EXCHANGES } from '../../shared/markets';
+import { EXCHANGES } from '../../shared/markets.js';
 import type {
   AnalystRatingSnapshot,
   CandlePoint,
@@ -10,10 +10,10 @@ import type {
   RecentTrade,
   ShareDetailResponse,
   ShareRecord,
-} from '../../shared/types';
-import { computeRsi14, computeSma, generateReferenceCandles } from '../data/candles';
-import { SEED_SHARES } from '../data/universe';
-import type { MarketDataProvider } from './types';
+} from '../../shared/types.js';
+import { computeRsi14, computeSma, generateReferenceCandles } from '../data/candles.js';
+import { SEED_SHARES } from '../data/universe.js';
+import type { MarketDataProvider } from './types.js';
 
 interface FinnhubQuote {
   c: number;

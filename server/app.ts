@@ -6,18 +6,18 @@ import {
   EXCHANGES,
   getExchangeSessionStatus,
   GLOBAL_OVERVIEW_EXCHANGE,
-} from '../shared/markets';
-import type { ExchangeId, MarketOverviewResponse, MarketScopeId } from '../shared/types';
-import { buildDemoPeriodSummary, type SummaryGranularity } from './data/summary';
-import { createMarketDataProvider } from './providers';
-import { AlpacaProvider } from './providers/alpacaProvider';
-import { DemoMarketProvider } from './providers/demoProvider';
-import { FinnhubProvider } from './providers/finnhubProvider';
-import { TwelveDataProvider } from './providers/twelveDataProvider';
-import type { MarketDataProvider, SimulatedFault } from './providers/types';
-import { LiveFxService } from './services/liveFxService';
-import { SecEdgarService } from './services/secEdgarService';
-import { IS_SERVERLESS, WorkspaceStore } from './storage/workspaceStore';
+} from '../shared/markets.js';
+import type { ExchangeId, MarketOverviewResponse, MarketScopeId } from '../shared/types.js';
+import { buildDemoPeriodSummary, type SummaryGranularity } from './data/summary.js';
+import { createMarketDataProvider } from './providers/index.js';
+import { AlpacaProvider } from './providers/alpacaProvider.js';
+import { DemoMarketProvider } from './providers/demoProvider.js';
+import { FinnhubProvider } from './providers/finnhubProvider.js';
+import { TwelveDataProvider } from './providers/twelveDataProvider.js';
+import type { MarketDataProvider, SimulatedFault } from './providers/types.js';
+import { LiveFxService } from './services/liveFxService.js';
+import { SecEdgarService } from './services/secEdgarService.js';
+import { IS_SERVERLESS, WorkspaceStore } from './storage/workspaceStore.js';
 
 /** Creates the MarketTree API Express application (shared by local HTTP server and Vercel serverless handler). */
 export async function createApiApp(options?: { port?: number }): Promise<{

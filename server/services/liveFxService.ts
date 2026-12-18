@@ -1,4 +1,4 @@
-import type { CurrencyCode, FxRatesSnapshot } from '../../shared/types';
+import type { CurrencyCode, FxRatesSnapshot } from '../../shared/types.js';
 
 const FALLBACK_RATES: Record<CurrencyCode, number> = {
   USD: 1,

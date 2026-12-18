@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApiApp } from '../server/app';
+import { createApiApp } from '../server/app.js';
 
 let appPromise: ReturnType<typeof createApiApp> | null = null;
 

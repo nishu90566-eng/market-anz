@@ -1,4 +1,4 @@
-import type { MarketScopeId, ShareRecord } from '../../shared/types';
+import type { MarketScopeId, ShareRecord } from '../../shared/types.js';
 
 export type SummaryGranularity = 'day' | 'month' | 'year';
 

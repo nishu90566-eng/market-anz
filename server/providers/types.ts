@@ -5,7 +5,7 @@ import type {
   ProviderCapabilities,
   ShareDetailResponse,
   ShareRecord,
-} from '../../shared/types';
+} from '../../shared/types.js';
 
 export type SimulatedFault = 'none' | 'disconnected' | 'stale' | 'rate_limited' | 'error';
 

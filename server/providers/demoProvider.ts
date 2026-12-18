@@ -1,4 +1,4 @@
-import { EXCHANGE_ORDER, EXCHANGES } from '../../shared/markets';
+import { EXCHANGE_ORDER, EXCHANGES } from '../../shared/markets.js';
 import type {
   ColorPeriod,
   ExchangeId,
@@ -8,10 +8,10 @@ import type {
   RecentTrade,
   ShareDetailResponse,
   ShareRecord,
-} from '../../shared/types';
-import { computeRsi14, computeSma, generateDemoTrades, generateReferenceCandles } from '../data/candles';
-import { SEED_SHARES, type SeedShareSpec } from '../data/universe';
-import type { MarketDataProvider, SimulatedFault } from './types';
+} from '../../shared/types.js';
+import { computeRsi14, computeSma, generateDemoTrades, generateReferenceCandles } from '../data/candles.js';
+import { SEED_SHARES, type SeedShareSpec } from '../data/universe.js';
+import type { MarketDataProvider, SimulatedFault } from './types.js';
 
 function roundPrice(p: number, currency?: string): number {
   if (currency === 'JPY') return Math.max(1, Math.round(p));

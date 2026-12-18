@@ -1,4 +1,4 @@
-import { EXCHANGES } from '../../shared/markets';
+import { EXCHANGES } from '../../shared/markets.js';
 import type {
   CandlePoint,
   ExchangeId,
@@ -7,10 +7,10 @@ import type {
   ProviderCapabilities,
   ShareDetailResponse,
   ShareRecord,
-} from '../../shared/types';
-import { computeRsi14, computeSma } from '../data/candles';
-import { SEED_SHARES } from '../data/universe';
-import type { MarketDataProvider } from './types';
+} from '../../shared/types.js';
+import { computeRsi14, computeSma } from '../data/candles.js';
+import { SEED_SHARES } from '../data/universe.js';
+import type { MarketDataProvider } from './types.js';
 
 interface TwelveQuoteResponse {
   symbol?: string;

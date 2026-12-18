@@ -1,4 +1,4 @@
-import type { FundamentalsSnapshot, SecFilingSnapshot } from '../../shared/types';
+import type { FundamentalsSnapshot, SecFilingSnapshot } from '../../shared/types.js';
 
 const SEC_USER_AGENT = 'MarketTreeGlobalTerminal/1.0 (independent-research@market-tree.local)';
 
