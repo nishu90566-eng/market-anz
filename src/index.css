@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #03060c;
+  --bg-panel: #080e1a;
+  --bg-elevated: #0d1628;
+  --bg-hover: #132038;
+  --border-subtle: rgba(56, 189, 248, 0.16);
+  --border-strong: rgba(34, 211, 238, 0.36);
+  --glow-cyan: rgba(34, 211, 238, 0.18);
+  --glow-violet: rgba(139, 92, 246, 0.12);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --scrollbar-track: #060b14;
+  --scrollbar-thumb: #1e334d;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 5px;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 85% 45% at 50% -15%, rgba(6, 182, 212, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 92% 4%, rgba(139, 92, 246, 0.11), transparent 60%),
+    radial-gradient(ellipse 45% 35% at 8% 95%, rgba(16, 185, 129, 0.08), transparent 65%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Futuristic HUD Glass Panel */
+.terminal-panel {
+  position: relative;
+  background: linear-gradient(165deg, rgba(10, 18, 34, 0.9) 0%, rgba(6, 11, 22, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 12px 34px -16px rgba(0, 0, 0, 0.85),
+    0 0 24px -14px rgba(34, 211, 238, 0.22),
+    inset 0 1px 0 rgba(125, 211, 252, 0.14);
+}
+
+.hud-pill-active {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.24) 0%, rgba(59, 130, 246, 0.22) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  color: #ecfeff;
+  box-shadow: 0 0 18px -5px rgba(34, 211, 238, 0.65);
+}
+
+.hud-grid-bg {
+  background-color: #050a14;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08), transparent 70%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+}
+
+/* Accessible visually-hidden utility (Modern Web Guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* Native dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--text-primary);
+}
+
+dialog::backdrop {
+  background: rgba(2, 5, 11, 0.84);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive table container query support */
+.table-scroll-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.market-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  min-inline-size: 820px;
+}
+
+.market-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: #0a1222;
+}
+
+.market-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 5;
+  background: #080e1a;
+}
+
+.market-table tbody tr:hover th,
+.market-table tbody tr:hover td {
+  background-color: #101c31;
+}
+
+@container (width < 640px) {
+  .market-table {
+    min-inline-size: 100%;
+  }
+  .market-table,
+  .market-table thead,
+  .market-table tbody,
+  .market-table tr,
+  .market-table th,
+  .market-table td {
+    display: block;
+  }
+  .market-table thead {
+    display: none;
+  }
+  .market-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 0.65rem;
+    overflow: hidden;
+    background: #080e1a;
+  }
+  .market-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    background: #0e182b;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+  }
+  .market-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+  }
+  .market-table tbody td::before {
+    content: attr(data-label);
+    color: #94a3b8;
+    font-size: 0.75rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .terminal-panel,
+  .hud-pill-active {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
