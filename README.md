@@ -91,7 +91,7 @@ npm start
 
 ## Deploying to Vercel (Phone & Cross-Device Access)
 
-This repository includes [vercel.json](vercel.json) and a catch-all serverless API handler (`api/[...route].ts`) backed by `server/app.ts` so both the Vite React frontend (`dist/`) and Express `/api/*` routes run seamlessly on Vercel:
+This repository includes [vercel.json](vercel.json) and a catch-all serverless API handler (`api/index.ts`) backed by `server/app.ts` so both the Vite React frontend (`dist/`) and Express `/api/*` routes run seamlessly on Vercel:
 
 1. Import **`nishu90566-eng/market-anz`** on Vercel (or deploy directly via `npx vercel deploy`).
 2. *(Optional)* In Vercel **Project Settings → Environment Variables**, add `MARKET_DATA_PROVIDER` plus `ALPACA_API_KEY` / `ALPACA_API_SECRET`, `FINNHUB_API_KEY`, or `TWELVE_DATA_API_KEY` to enable licensed live equity quotes (ECB FX & US SEC EDGAR 10-K filings run live with zero keys).
